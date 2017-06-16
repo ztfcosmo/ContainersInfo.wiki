@@ -11,6 +11,7 @@ RUN apt-get update
 RUN apt-get install -y python python-pip python-ipython wget git
 ```
 The `FROM` line specifies the base image, and every `RUN` line adds another layer.
+
 3. Build the image with `docker-build -t "IMAGE_NAME:TAG" .`
 4. Wait while Docker downloads the base layer and executes your `RUN` directives to fill the container.
 5. Verify that the image exists with `docker images`. Example output looks like this:
@@ -52,6 +53,7 @@ index 3cf8795..3d3ba76
  docker stop $container_id
 ```
 (This works around the fact that the `find` syntax used in the upstream script only works in BusyBox)
+
 3. Run `docker2singularity.sh` inside the docker2singularity container:
 ```
 docker run -v `pwd`:/run -v /var/run/docker.sock:/var/run/docker.sock -v OUTPUT_DIR:/output --privileged -t --rm --entrypoint /bin/bash singularityware/docker2singularity /run/docker2singularity.sh IMAGE_NAME:TAG
