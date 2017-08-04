@@ -10,7 +10,7 @@ For example, you can run `qstat` from inside the container:
     getport() { getent services $1 | awk '{split($2,a,"/"); print a[1]}'; }
     SGE_QMASTER_PORT=$(getport sge_qmaster) \
     SGE_EXECD_PORT=$(getport sge_execd) \
-        singularity exec -B $SGE_ROOT alpine-miniconda.img qstat 
+        singularity exec -B $SGE_ROOT alpine-miniconda.img $SGE_ROOT/bin/$($SGE_ROOT/util/arch)/qstat 
 
 Or run the example from the [drmaa-python docs](http://drmaa-python.readthedocs.io/en/latest/tutorials.html#getting-job-status):
 
